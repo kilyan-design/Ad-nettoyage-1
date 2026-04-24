@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ad Nettoyage | Service de nettoyage et d'entretien à Aix-en-Provence</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Variables de couleurs premium */
+        :root {
+            --primary: #0A192F; /* Bleu Nuit */
+            --accent: #00B4D8;  /* Bleu Frais / Produit Nettoyage */
+            --accent-hover: #0096C7;
+            --text-dark: #333333;
+            --text-light: #F8F9FA;
+            --bg-light: #FAFAFA;
+            --bg-white: #FFFFFF;
+        }
+
+        /* Base & Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary);
+        }
+
+        /* Animations Slide-up */
+        .slide-hidden {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .slide-hidden.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Boutons */
+        .btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: var(--primary);
+            padding: 12px 24px;
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 4px;
+            border: none;
+            cursor: pointer;
+            transition: background 0.3s ease, transform 0.2s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+
+        .btn:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--accent);
+            color: var(--accent);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--accent);
+            color: var(--primary);
+        }
+
+        /* Header / Navbar */
+        header {
+            background-color: var(--primary);
+            padding: 15px 20px;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            color: var(--accent);
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: none; /* Mobile first : menu caché sur mobile */
+        }
+
+        .header-cta {
+            font-size: 0.8rem;
+            padding: 8px 16px;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(10, 25, 47, 0.7), rgba(10, 25, 47, 0.7)), 
+                        url('https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1920&q=80') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 20px;
+            margin-top: 60px; /* Offset for fixed header */
+        }
+
+        .hero-content h1 {
+            color: var(--text-light);
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .hero-content p {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Sections Générales */
+        section {
+            padding: 80px 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background-color: var(--accent);
+            margin: 15px auto 0;
+        }
+
+        /* Catégories / Services */
+        .services-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background: var(--bg-white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .service-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .service-content {
+            padding: 25px;
+        }
+
+        .service-content h3 {
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        /* Simulateur de Devis & Formulaire de Rappel (Grid) */
+        .interactive-section {
+            background-color: var(--primary);
+            color: var(--text-light);
+        }
+
+        .interactive-section .section-title {
+            color: var(--text-light);
+        }
+
+        .forms-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .form-box {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 30px;
+            border-radius: 8px;
+            border: 1px solid rgba(0, 180, 216, 0.2);
+        }
+
+        .form-box h3 {
+            color: var(--accent);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            color: #CCC;
+        }
+
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #444;
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border-radius: 4px;
+            font-family: 'Lato', sans-serif;
+        }
+        
+        .input-group input:focus, .input-group select:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .input-group select option {
+            color: var(--text-dark);
+        }
+
+        .quote-result {
+            margin-top: 20px;
+            font-size: 1.5rem;
+            text-align: center;
+            font-weight: 700;
+            color: var(--accent);
+            min-height: 35px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #050d1a;
+            color: #888;
+            text-align: center;
+            padding: 30px 20px;
+            font-size: 0.9rem;
+        }
+
+        /* --- Media Queries (Desktop) --- */
+        @media (min-width: 768px) {
+            .nav-links {
+                display: flex;
+                gap: 30px;
+            }
+            .nav-links a {
+                color: var(--text-light);
+                text-decoration: none;
+                font-weight: 300;
+                transition: color 0.3s;
+            }
+            .nav-links a:hover {
+                color: var(--accent);
+            }
+            .hero-content h1 {
+                font-size: 4rem;
+            }
+            .services-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .forms-container {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <a href="#" class="logo">Ad Nettoyage</a>
+        <nav class="nav-links">
+            <a href="#services">Nos Services</a>
+            <a href="#simulateur">Devis en ligne</a>
+            <a href="tel:+33615450232" style="color: var(--accent); font-weight: bold; margin-left: 15px;">📞 06 15 45 02 32</a>
+        </nav>
+        <a href="#rappel" class="btn header-cta">Être rappelé</a>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content slide-hidden">
+            <h1>L'Excellence du Propre à Aix-en-Provence</h1>
+            <p>Découvrez Ad Nettoyage, votre service d'entretien premium sur-mesure pour vos espaces résidentiels et professionnels. L'élégance jusque dans les moindres détails.</p>
+            <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+                <a href="#simulateur" class="btn">Estimer mon devis</a>
+                <a href="#services" class="btn btn-outline">Découvrir</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+        <h2 class="section-title slide-hidden">Nos Prestations Haut de Gamme</h2>
+        <div class="services-grid">
+            <!-- Service 1 -->
+            <div class="service-card slide-hidden">
+                <img src="https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?auto=format&fit=crop&w=800&q=80" alt="Nettoyage Résidentiel Premium" class="service-img" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MDAiIGhlaWdodD0iMjUwIiBiYWNrZ3JvdW5kPSIjZWVlIj48dGV4dCB4PSI1MCUiIHk9IjUwJSIgZmlsbD0iIzU1NSIgZHk9Ii4zZW0iIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMjQiPkltYWdlIHByw6lzaWRlbnRpZWxsZTwvdGV4dD48L3N2Zz4='">
+                <div class="service-content">
+                    <h3>Résidentiel Prestige</h3>
+                    <p>Un entretien méticuleux de votre domicile. Nous utilisons des produits respectueux de l'environnement pour sublimer votre intérieur.</p>
+                </div>
+            </div>
+            <!-- Service 2 -->
+            <div class="service-card slide-hidden" style="transition-delay: 0.2s;">
+                <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80" alt="Nettoyage Bureaux Commerciaux" class="service-img" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MDAiIGhlaWdodD0iMjUwIiBiYWNrZ3JvdW5kPSIjZWVlIj48dGV4dCB4PSI1MCUiIHk9IjUwJSIgZmlsbD0iIzU1NSIgZHk9Ii4zZW0iIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMjQiPkltYWdlIGJ1cmVhdTwvdGV4dD48L3N2Zz4='">
+                <div class="service-content">
+                    <h3>Espaces Professionnels</h3>
+                    <p>Offrez à vos collaborateurs et clients un environnement de travail immaculé, reflétant le standing de votre entreprise.</p>
+                </div>
+            </div>
+            <!-- Service 3 -->
+            <div class="service-card slide-hidden" style="transition-delay: 0.4s;">
+                <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=800&q=80" alt="Nettoyage en profondeur" class="service-img" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MDAiIGhlaWdodD0iMjUwIiBiYWNrZ3JvdW5kPSIjZWVlIj48dGV4dCB4PSI1MCUiIHk9IjUwJSIgZmlsbD0iIzU1NSIgZHk9Ii4zZW0iIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMjQiPkltYWdlIG5ldHRveWFnZSBwcm9mb25kPC90ZXh0Pjwvc3ZnPg=='">
+                <div class="service-content">
+                    <h3>Intervention Sur-Mesure</h3>
+                    <p>Remise en état après travaux, nettoyage de printemps ou traitement de surfaces spécifiques (marbre, moquettes fines).</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Section (Devis & Rappel) -->
+    <section id="simulateur" class="interactive-section">
+        <h2 class="section-title slide-hidden">Votre Service Sur-Mesure</h2>
+        <div class="forms-container">
+            
+            <!-- Simulateur de Devis -->
+            <div class="form-box slide-hidden">
+                <h3>Simulation de Devis</h3>
+                <div class="input-group">
+                    <label for="surface">Surface à nettoyer (en m²)</label>
+                    <input type="number" id="surface" placeholder="Ex: 150" min="1">
+                </div>
+                <div class="input-group">
+                    <label for="prestation">Type de prestation</label>
+                    <select id="prestation">
+                        <option value="standard">Entretien régulier (Premium)</option>
+                        <option value="deep">Nettoyage en profondeur (Deep Clean)</option>
+                        <option value="post-work">Remise en état (Après travaux)</option>
+                    </select>
+                </div>
+                <button class="btn" style="width: 100%;" onclick="calculerDevis()">Estimer le tarif</button>
+                <div class="quote-result" id="resultat-devis"></div>
+            </div>
+
+            <!-- Formulaire "Être Rappelé" -->
+            <div class="form-box slide-hidden" id="rappel" style="transition-delay: 0.2s;">
+                <h3>Être Rappelé par un Expert</h3>
+                <form id="rappel-form" onsubmit="soumettreRappel(event)">
+                    <div class="input-group">
+                        <label for="nom">Nom complet</label>
+                        <input type="text" id="nom" required placeholder="Jean Dupont">
+                    </div>
+                    <div class="input-group">
+                        <label for="telephone">Numéro de téléphone</label>
+                        <input type="tel" id="telephone" required placeholder="06 XX XX XX XX">
+                    </div>
+                    <div class="input-group">
+                        <label for="creneau">Créneau préféré</label>
+                        <select id="creneau" required>
+                            <option value="">Sélectionnez un créneau</option>
+                            <option value="matin">Matin (9h - 12h)</option>
+                            <option value="apres-midi">Après-midi (14h - 18h)</option>
+                            <option value="soir">Soir (Après 18h)</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-outline" style="width: 100%;">Demander un rappel</button>
+                    <div id="rappel-success" style="color: #4CAF50; margin-top: 15px; text-align: center; display: none;">
+                        Votre demande a bien été prise en compte. Un expert vous rappellera.
+                    </div>
+                </form>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div style="max-width: 800px; margin: 0 auto; padding-bottom: 20px; text-align: center;">
+            <h3 style="color: var(--accent); margin-bottom: 15px; font-family: 'Playfair Display', serif; font-size: 1.5rem;">Ad Nettoyage</h3>
+            <p style="margin-bottom: 5px; color: #ccc;">📍 Chem. Des Quatre Noix, 13290 Aix-en-Provence</p>
+            <p style="margin-bottom: 5px;">📞 <a href="tel:+33615450232" style="color: #fff; text-decoration: none; font-weight: bold;">06 15 45 02 32</a></p>
+            <p style="margin-bottom: 15px; color: #ccc;">🕒 Horaires : Ouvert jusqu'à 17:00</p>
+        </div>
+        <p>&copy; 2026 Ad Nettoyage. Tous droits réservés. L'excellence au service de votre espace.</p>
+    </footer>
+
+    <!-- JavaScript pour les animations et la logique interactive -->
+    <script>
+        // 1. Logique du Simulateur de Devis
+        function calculerDevis() {
+            const surfaceInput = document.getElementById('surface').value;
+            const prestation = document.getElementById('prestation').value;
+            const resultatDiv = document.getElementById('resultat-devis');
+
+            if (!surfaceInput || surfaceInput <= 0) {
+                resultatDiv.innerText = "Veuillez entrer une surface valide.";
+                resultatDiv.style.color = "#ff6b6b";
+                return;
+            }
+
+            let prixAuM2 = 0;
+            switch(prestation) {
+                case 'standard': prixAuM2 = 3.5; break; // Prix fictifs premium
+                case 'deep': prixAuM2 = 6.0; break;
+                case 'post-work': prixAuM2 = 8.5; break;
+            }
+
+            const total = (surfaceInput * prixAuM2).toFixed(2);
+            resultatDiv.style.color = "var(--accent)";
+            
+            // Animation de compteur (optionnel, pour faire premium)
+            resultatDiv.innerText = `Estimation : ~ ${total} €`;
+        }
+
+        // 2. Logique du Formulaire de Rappel (Simulation)
+        function soumettreRappel(event) {
+            event.preventDefault(); // Empêche le rechargement de la page
+            const btn = event.target.querySelector('button');
+            const originalText = btn.innerText;
+            btn.innerText = "Envoi en cours...";
+            btn.disabled = true;
+            
+            // Simule un appel réseau
+            setTimeout(() => {
+                btn.style.display = 'none';
+                document.getElementById('rappel-success').style.display = 'block';
+                // Reset form optionally
+                // event.target.reset();
+            }, 1000);
+        }
+
+        // 3. Animations au Slide (Intersection Observer)
+        document.addEventListener("DOMContentLoaded", () => {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15 // Se déclenche quand 15% de l'élément est visible
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('show');
+                        observer.unobserve(entry.target); // Joue l'animation une seule fois
+                    }
+                });
+            }, observerOptions);
+
+            const hiddenElements = document.querySelectorAll('.slide-hidden');
+            hiddenElements.forEach((el) => observer.observe(el));
+        });
+    </script>
+</body>
+</html>
